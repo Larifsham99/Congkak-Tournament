@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#1E1530"/>
+  <path d="M56 236c0-40 40-64 200-64s200 24 200 64-40 104-200 104S56 276 56 236z" fill="#7A4A2A"/>
+  <path d="M76 236c0-28 36-46 180-46s180 18 180 46-36 82-180 82S76 264 76 236z" fill="#A0673E"/>
+  <g fill="#5A3319">
+    <ellipse cx="104" cy="250" rx="22" ry="30"/><ellipse cx="408" cy="250" rx="22" ry="30"/>
+    <circle cx="168" cy="226" r="16"/><circle cx="212" cy="226" r="16"/><circle cx="256" cy="226" r="16"/><circle cx="300" cy="226" r="16"/><circle cx="344" cy="226" r="16"/>
+    <circle cx="168" cy="272" r="16"/><circle cx="212" cy="272" r="16"/><circle cx="256" cy="272" r="16"/><circle cx="300" cy="272" r="16"/><circle cx="344" cy="272" r="16"/>
+  </g>
+  <g fill="#F2B544"><circle cx="256" cy="226" r="7"/><circle cx="104" cy="246" r="7"/><circle cx="112" cy="258" r="6"/><circle cx="212" cy="272" r="7"/></g>
+  <text x="256" y="420" font-family="system-ui, sans-serif" font-size="64" font-weight="800" text-anchor="middle" fill="#F2B544">LEGEND</text>
+  <circle cx="256" cy="110" r="26" fill="#E0457B"/><circle cx="256" cy="110" r="12" fill="#B8325F"/>
+</svg>
