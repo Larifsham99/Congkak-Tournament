@@ -10,6 +10,8 @@ interface Props {
   /** Genggaman pemain di lubang ini (bilangan buah dalam tangan). */
   hand?: { count: number; player: 0 | 1 } | null;
   label: string;
+  /** Palet buah tema. */
+  palette?: string[];
   onclick?: () => void;
 }
 let {
@@ -21,10 +23,10 @@ let {
   last = false,
   hand = null,
   label,
+  palette = ['#f4ead4', '#e9d3a8', '#d9b98a', '#f7e3bd', '#cfa774'],
   onclick,
 }: Props = $props();
 
-const SHADES = ['#f4ead4', '#e9d3a8', '#d9b98a', '#f7e3bd', '#cfa774'];
 const GOLDEN = 2.39996;
 const max = $derived(house ? 40 : 16);
 const seeds = $derived(
@@ -34,7 +36,7 @@ const seeds = $derived(
     return {
       x: 50 + r * Math.cos(a) * (house ? 0.75 : 1),
       y: 50 + r * Math.sin(a) * (house ? 1.15 : 1),
-      c: SHADES[(i * 7) % SHADES.length],
+      c: palette[(i * 7) % palette.length],
     };
   }),
 );
@@ -81,8 +83,10 @@ const seeds = $derived(
     position: absolute;
     inset: 6%;
     border-radius: 50%;
-    background: radial-gradient(circle at 50% 35%, #2d170a, #4a2814 60%, #6b3d1f);
-    box-shadow: inset 0 6px 10px rgb(0 0 0 / 0.65), 0 1px 0 rgb(255 255 255 / 0.18);
+    background: var(--well-bg, radial-gradient(circle at 50% 35%, #2d170a, #4a2814 60%, #6b3d1f));
+    box-shadow:
+      inset 0 6px 10px rgb(0 0 0 / 0.65),
+      0 0 0 1.5px var(--rim, rgb(255 255 255 / 0.18));
     transition: box-shadow 0.2s, transform 0.15s;
   }
   .house .well {

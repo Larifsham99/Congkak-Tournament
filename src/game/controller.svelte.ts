@@ -18,6 +18,7 @@ import {
 } from '../engine/rules';
 import { applySimultaneous, simulLegalMoves, simulPending } from '../engine/simultaneous';
 import { t } from '../i18n/ms';
+import type { GameStats } from './progression';
 import type { MatchSetup, Speed } from './types';
 
 /** Antara muka AI minimum (AiClient atau tiruan dalam ujian). */
@@ -30,8 +31,10 @@ export interface ControllerOptions {
   speed?: Speed;
   /** Masa fikir minimum AI (ms) supaya terasa semula jadi. */
   minThinkMs?: number;
-  /** Dipanggil setiap kali keadaan stabil (untuk simpan). */
-  onSettled?: (setup: MatchSetup, state: GameState) => void;
+  /** Dipanggil setiap kali keadaan stabil (untuk simpan / rekod). */
+  onSettled?: (setup: MatchSetup, state: GameState, ctrl: GameController) => void;
+  /** Dipanggil untuk setiap event semasa animasi (audio, dialog, petua). */
+  onEvent?: (e: GameEvent, ctrl: GameController, mover: Player) => void;
 }
 
 export interface Hand {
@@ -43,7 +46,7 @@ export interface Toast {
   id: number;
   text: string;
   player: Player;
-  kind: 'extra' | 'capture' | 'dead';
+  kind: 'extra' | 'capture' | 'dead' | 'tip';
 }
 
 const SPEED_FACTOR: Record<Speed, number> = { normal: 1, fast: 0.5, instant: 0 };
@@ -67,6 +70,8 @@ export class GameController {
   toasts: Toast[] = $state([]);
   speed: Speed = $state('normal');
   readonly startedAt = Date.now();
+  /** Statistik permainan ini (untuk ganjaran & misi). */
+  stats: GameStats = { captures: [0, 0], bestCapture: [0, 0], extraTurns: [0, 0] };
 
   private ai?: AiThinker;
   private opts: ControllerOptions;
@@ -178,7 +183,7 @@ export class GameController {
   private async afterSettled(): Promise<void> {
     const gen = this.generation;
     const s = this.state;
-    this.opts.onSettled?.(this.setup, s);
+    this.opts.onSettled?.(this.setup, s, this);
     if (s.phase === 'playing' && !this.isHuman(s.current)) {
       const p = s.current;
       const d = await this.think(p);
@@ -213,12 +218,25 @@ export class GameController {
     }
   }
 
-  private toast(text: string, player: Player, kind: Toast['kind']): void {
+  private track(e: GameEvent): void {
+    const st = this.stats;
+    if (e.type === 'capture') {
+      st.captures[e.player]++;
+      st.bestCapture[e.player] = Math.max(st.bestCapture[e.player], e.count);
+    } else if (e.type === 'extraTurn') st.extraTurns[e.player]++;
+    else if (e.type === 'simChoose') for (const p of e.players) st.extraTurns[p]++;
+  }
+
+  /** Paparkan mesej ringkas (cth. petua) pada panel pemain. */
+  toast(text: string, player: Player, kind: Toast['kind']): void {
     const id = ++this.toastId;
     this.toasts = [...this.toasts, { id, text, player, kind }];
-    setTimeout(() => {
-      this.toasts = this.toasts.filter((x) => x.id !== id);
-    }, 1400);
+    setTimeout(
+      () => {
+        this.toasts = this.toasts.filter((x) => x.id !== id);
+      },
+      kind === 'tip' ? 3600 : 1400,
+    );
   }
 
   /** Mainkan semula event enjin sebagai animasi pada `display`. */
@@ -235,6 +253,8 @@ export class GameController {
 
     for (const e of events) {
       if (gen !== this.generation) return;
+      this.track(e);
+      this.opts.onEvent?.(e, this, owner(e as { player?: Player }));
       switch (e.type) {
         case 'pickup': {
           this.display[e.pos] = 0;

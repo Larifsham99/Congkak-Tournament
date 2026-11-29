@@ -1,7 +1,9 @@
 <script lang="ts">
 import { ArrowLeft } from '@lucide/svelte';
+import { progress } from '../../game/progress.svelte';
 import type { MatchSetup, RulesId } from '../../game/types';
 import { t } from '../../i18n/ms';
+import { sfx } from '../../services/audio';
 import RulesPicker from '../components/RulesPicker.svelte';
 
 interface Props {
@@ -11,18 +13,22 @@ interface Props {
 let { onstart, onback }: Props = $props();
 
 let rules: RulesId = $state('traditional');
-let p1 = $state('');
+// svelte-ignore state_referenced_locally
+let p1 = $state(progress.profile.name);
 let p2 = $state('');
 let rotate = $state(false);
 
 function start() {
+  sfx('click');
+  const a1 = progress.profile.avatar;
+  const a2 = a1 === 'p2' ? 'p3' : 'p2';
   onstart({
     mode: '2p',
     rules,
     rotateTop: rotate,
     players: [
-      { name: p1.trim() || t.setup.player1, kind: 'human' },
-      { name: p2.trim() || t.setup.player2, kind: 'human' },
+      { name: p1.trim() || t.setup.player1, kind: 'human', avatar: a1 },
+      { name: p2.trim() || t.setup.player2, kind: 'human', avatar: a2 },
     ],
   });
 }

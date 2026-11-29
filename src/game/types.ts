@@ -7,6 +7,8 @@ export interface PlayerInfo {
   name: string;
   kind: 'human' | 'ai';
   character?: CharacterId;
+  /** Id avatar pemain manusia (lihat data/avatars.ts). */
+  avatar?: string;
 }
 
 export interface MatchSetup {
@@ -16,6 +18,20 @@ export interface MatchSetup {
   players: [PlayerInfo, PlayerInfo];
   /** Mod dua pemain: putar paparan Pemain 2 untuk main berhadapan. */
   rotateTop?: boolean;
+  /** Cara lawan dipilih (untuk misi & statistik undian). */
+  via?: 'wheel' | 'random' | 'pick' | 'level';
 }
 
 export type Speed = 'normal' | 'fast' | 'instant';
+
+export type HomeTarget =
+  | 'play'
+  | 'ai'
+  | '2p'
+  | 'wheel'
+  | 'levels'
+  | 'profile'
+  | 'scoreboard'
+  | 'themes'
+  | 'achievements'
+  | 'settings';

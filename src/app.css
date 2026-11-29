@@ -34,8 +34,13 @@ html,
 body {
   margin: 0;
   min-height: 100%;
-  background: radial-gradient(120% 80% at 50% 0%, var(--malam-2), var(--malam) 70%);
-  background-color: var(--malam);
+  background: radial-gradient(
+      120% 80% at 50% 0%,
+      var(--page-a, var(--malam-2)),
+      var(--page-b, var(--malam)) 70%
+    )
+    fixed;
+  background-color: var(--page-b, var(--malam));
   color: var(--krim);
   overscroll-behavior: none;
 }
