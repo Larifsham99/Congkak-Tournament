@@ -1,7 +1,7 @@
 {
   "name": "congkak-legend",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "CONGKAK LEGEND — permainan congkak tradisional premium, offline-first. Oleh MAWAR IKHLAS DIGITAL.",
   "type": "module",
   "scripts": {
@@ -13,7 +13,8 @@
     "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json",
     "lint": "biome check src tests scripts",
     "format": "biome format --write src tests",
-    "stats": "tsx scripts/engine-stats.ts"
+    "stats": "tsx scripts/engine-stats.ts",
+    "sim": "tsx scripts/simulate.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",

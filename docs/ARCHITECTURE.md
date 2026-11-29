@@ -17,6 +17,14 @@ Storage (Dexie) · Audio (Howler) · Progression
 - API tulen: `applyMove(state, hole, { events })` → `{ state, events, extraTurn }`. `events: false` untuk carian AI.
 - `GameState` ialah JSON biasa → terus boleh disimpan (save game).
 
+## AI (`src/ai/`)
+- `evaluate.ts` — penilaian heuristik (beza rumah, buah di lubang, peluang giliran tambahan, buah terdedah, mobiliti); pemberat per karakter
+- `search.ts` — minimax + alpha-beta + iterative deepening + transposition table; had masa & had nod. Skor tepat setiap langkah akar (untuk model silap)
+- `personalities.ts` — 8 profil: kedalaman, masa fikir, pemberat, bias gaya (tembak/giliran tambahan), kadar silap, kerugian silap maksimum, variasi, "bermurah hati" apabila mendahului
+- `choose.ts` — keputusan akhir: carian → bias gaya → silap munasabah (hanya langkah dalam `maxMistakeLoss`) → variasi
+- `worker.ts` + `client.ts` + `protocol.ts` — Web Worker; fallback thread utama
+- RNG: `src/services/rng.ts` (berbenih untuk simulasi; `crypto` untuk permainan sebenar & undian)
+
 ## Indeks papan (N = 7)
 ```
         P1:  8   9  10  11  12  13  14
