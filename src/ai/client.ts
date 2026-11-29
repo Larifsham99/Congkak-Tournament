@@ -1,9 +1,10 @@
 /**
  * Klien AI untuk UI. Menggunakan Web Worker; jika tidak tersedia, berjalan di thread utama.
  */
+import type { Player } from '../engine/board';
 import type { GameState } from '../engine/rules';
 import { randomSeed, seededRng } from '../services/rng';
-import { type AiDecision, chooseMove } from './choose';
+import { type AiDecision, chooseFor } from './choose';
 import { AI_PROFILES, type CharacterId } from './personalities';
 import type { AiRequest, AiResponse } from './protocol';
 
@@ -31,13 +32,19 @@ export class AiClient {
     }
   }
 
-  /** Minta AI memilih langkah untuk pemain semasa dalam `state`. */
-  think(state: GameState, character: CharacterId): Promise<AiDecision> {
+  /** Minta AI memilih langkah untuk `player` (lalai: pemain semasa) dalam `state`. */
+  think(
+    state: GameState,
+    character: CharacterId,
+    player: Player = state.current,
+  ): Promise<AiDecision> {
     if (!this.worker) {
-      return Promise.resolve(chooseMove(state, AI_PROFILES[character], seededRng(randomSeed())));
+      return Promise.resolve(
+        chooseFor(state, player, AI_PROFILES[character], seededRng(randomSeed())),
+      );
     }
     const id = this.nextId++;
-    const req: AiRequest = { id, state, character };
+    const req: AiRequest = { id, state, character, player };
     return new Promise((resolve, reject) => {
       this.pending.set(id, { resolve, reject });
       this.worker?.postMessage(req);

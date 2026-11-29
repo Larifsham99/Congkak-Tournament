@@ -1,41 +1,37 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
-  applyMove,
+  advance,
   countAll,
   createGame,
   type GameState,
-  legalMoves,
   type RulesConfig,
-  startNextRound,
   TRADITIONAL_RULES,
   totalSeeds,
 } from '../../src/engine';
 
-const MAX_MOVES = 20_000;
+const MAX_DECISIONS = 20_000;
 
-/** Main sehingga tamat dengan pilihan rawak; semak invarian pada setiap langkah. */
+/** Main sehingga tamat dengan pilihan rawak; semak invarian pada setiap titik keputusan. */
 function playout(config: RulesConfig, picks: number[]): GameState {
   let s = createGame(config);
   const total = totalSeeds(config);
-  for (let k = 0; k < MAX_MOVES; k++) {
+  let k = 0;
+  for (let step = 0; step < MAX_DECISIONS; step++) {
     if (s.phase === 'gameOver') return s;
-    if (s.phase === 'roundOver') {
-      s = startNextRound(s);
-      expect(countAll(s)).toBe(total);
-      continue;
-    }
-    const moves = legalMoves(s);
-    expect(moves.length).toBeGreaterThan(0);
-    const mover = s.current;
-    const r = applyMove(s, moves[picks[k % picks.length] % moves.length]);
-    s = r.state;
+    const prev = s;
+    s = advance(s, (_s, _p, legal) => {
+      expect(legal.length).toBeGreaterThan(0);
+      return legal[picks[k++ % picks.length] % legal.length];
+    }).state;
     expect(countAll(s)).toBe(total); // tiada buah hilang / berganda
     expect(s.board.every((v) => Number.isInteger(v) && v >= 0)).toBe(true);
     s.burnt.forEach((b, i) => {
       if (b) expect(s.board[i]).toBe(0);
     });
-    if (s.phase === 'playing') expect(s.current).toBe(r.extraTurn ? mover : 1 - mover);
+    if (prev.phase === 'simultaneous') expect(s.round).toBe(1);
+    if (s.phase === 'simultaneous') expect(s.simul).not.toBeNull();
+    else expect(s.simul).toBeNull();
   }
   throw new Error('Permainan tidak tamat');
 }
@@ -47,6 +43,7 @@ const configArb = fc.record({
   captureRequiresLap: fc.boolean(),
   multiRound: fc.boolean(),
   maxRounds: fc.constant(30),
+  simultaneousStart: fc.boolean(),
   firstPlayer: fc.constantFrom<0 | 1>(0, 1),
 });
 const picksArb = fc.array(fc.nat(100), { minLength: 1, maxLength: 64 });

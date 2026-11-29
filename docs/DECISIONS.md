@@ -16,3 +16,6 @@
 | 2026-11-29 | Carian AI di Web Worker dengan had masa (50–600 ms) | Telefon tidak membeku |
 | 2026-11-29 | DAPATAN: pemain pertama dalam giliran bergilir boleh mengumpul 60–85/98 buah pada giliran pertama (rantaian giliran tambahan); AI vs AI pemain pertama menang 30/30. Peraturan pembukaan perlu diputuskan (cadangan: mula serentak pusingan 1) | Simulasi `scripts/simulate.ts` |
 | 2026-11-29 | Kalibrasi guna `--open 4` (4 langkah pembukaan rawak, sama untuk kedua-dua susunan tempat duduk) | Supaya kelebihan pemain pertama tidak menyembunyikan kekuatan |
+| 2026-11-29 | **Mula serentak pusingan 1** (pilihan A pemilik). Pemain yang mati dahulu mendapat giliran biasa pertama | Menghapuskan kelebihan pemain pertama dalam mod tradisional (pemula menang 30–50% dalam perlawanan sesama sendiri, berbanding 100% sebelum ini) |
+| 2026-11-29 | AI fasa serentak mensimulasikan setiap gabungan pilihan sendiri × lawan, nilai = 50% purata + 50% kes terburuk | Anggaran "main seorang diri" menyebabkan Mak Intan kalah 90% kepada Qayyum |
+| 2026-11-29 | Mod tradisional dicadangkan sebagai mod utama cabaran AI; Mod Pantas untuk santai | Mod Pantas (1 pusingan) masih dikuasai pemula apabila pemain setara (80–100%) — tiada peluang bangkit |

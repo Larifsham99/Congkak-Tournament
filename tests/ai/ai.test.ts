@@ -1,10 +1,18 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { chooseMove } from '../../src/ai/choose';
+import { chooseFor, chooseMove } from '../../src/ai/choose';
 import { BASE_WEIGHTS } from '../../src/ai/evaluate';
 import { AI_PROFILES, type AiProfile, type CharacterId } from '../../src/ai/personalities';
 import { search } from '../../src/ai/search';
-import { applyMove, createGame, type GameState, legalMoves, QUICK_RULES } from '../../src/engine';
+import {
+  applyMove,
+  applySimultaneous,
+  createGame,
+  type GameState,
+  legalMoves,
+  QUICK_RULES,
+  simulLegalMoves,
+} from '../../src/engine';
 import { seededRng } from '../../src/services/rng';
 import { stateWith } from '../engine/helpers';
 
@@ -18,7 +26,7 @@ const strict: AiProfile = {
 /** Keadaan pertengahan permainan rawak. */
 function randomState(seed: number, plies: number): GameState {
   const rng = seededRng(seed);
-  let s = createGame(QUICK_RULES);
+  let s = createGame({ ...QUICK_RULES, simultaneousStart: false });
   for (let k = 0; k < plies && s.phase === 'playing'; k++) {
     const m = legalMoves(s);
     s = applyMove(s, m[Math.floor(rng() * m.length)], { events: false }).state;
@@ -51,7 +59,7 @@ describe('carian AI', () => {
   });
 
   it('menghormati had nod & masa', () => {
-    const s = createGame();
+    const s = createGame({ ...QUICK_RULES, simultaneousStart: false });
     const r = search(s, { maxDepth: 30, nodeLimit: 2_000, weights: BASE_WEIGHTS });
     expect(r.nodes).toBeLessThanOrEqual(2_001);
     const t = search(s, { maxDepth: 30, timeMs: 50, weights: BASE_WEIGHTS });
@@ -101,5 +109,30 @@ describe('personaliti & silap munasabah', () => {
       expect(cur.mistakeRate).toBeLessThan(prev.mistakeRate);
       expect(cur.mistakeRate).toBeGreaterThan(0);
     }
+  });
+});
+
+describe('AI dalam fasa mula serentak', () => {
+  it('kedua-dua pemain AI memilih langkah sah & fasa diteruskan', () => {
+    let s = createGame(QUICK_RULES);
+    const rng = seededRng(5);
+    let guard = 0;
+    while (s.phase === 'simultaneous' && guard++ < 50) {
+      const choices: Partial<Record<0 | 1, number>> = {};
+      for (const p of [0, 1] as const) {
+        const legal = simulLegalMoves(s, p);
+        if (legal.length === 0) continue;
+        const d = chooseFor(s, p, AI_PROFILES.siti, rng, { nodeLimit: 2_000 });
+        expect(legal).toContain(d.move);
+        choices[p] = d.move;
+      }
+      s = applySimultaneous(s, choices).state;
+    }
+    expect(s.phase).not.toBe('simultaneous');
+  });
+
+  it('menolak permintaan apabila bukan giliran pemain', () => {
+    const s = createGame({ ...QUICK_RULES, simultaneousStart: false });
+    expect(() => chooseFor(s, 1, AI_PROFILES.nurul, seededRng(1))).toThrow();
   });
 });

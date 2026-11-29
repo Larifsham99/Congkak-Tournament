@@ -4,20 +4,13 @@
  *   --pairs ladder : setiap karakter lawan karakter seterusnya (+ rawak lawan Nurul)
  *   --pairs all    : semua pasangan
  *   --pairs intan  : semua karakter lawan Mak Intan
+ *   --pairs self   : setiap karakter lawan dirinya (ukur kelebihan pemula)
  *   --open K       : K langkah pembukaan rawak (sama untuk kedua-dua susunan tempat duduk)
  *                    supaya kelebihan pemain pertama tidak menyembunyikan kekuatan sebenar.
  */
-import { chooseMove } from '../src/ai/choose';
+import { chooseFor } from '../src/ai/choose';
 import { AI_PROFILES, type CharacterId } from '../src/ai/personalities';
-import {
-  applyMove,
-  createGame,
-  type GameState,
-  legalMoves,
-  QUICK_RULES,
-  startNextRound,
-  TRADITIONAL_RULES,
-} from '../src/engine';
+import { advance, createGame, type GameState, QUICK_RULES, TRADITIONAL_RULES } from '../src/engine';
 import { type Rng, seededRng } from '../src/services/rng';
 
 type Bot = CharacterId | 'random';
@@ -43,44 +36,43 @@ const seed = Number(args.get('seed') ?? 1);
 const mode = args.get('pairs') ?? 'ladder';
 const openPlies = Number(args.get('open') ?? 0);
 
-function move(
-  bot: Bot,
-  s: GameState,
-  rng: Rng,
-  stats: { mistakes: number; moves: number; ms: number },
-) {
+type Stats = { mistakes: number; moves: number; ms: number };
+
+function move(bot: Bot, s: GameState, player: 0 | 1, legal: number[], rng: Rng, stats: Stats) {
   stats.moves++;
-  if (bot === 'random') {
-    const m = legalMoves(s);
-    return m[Math.floor(rng() * m.length)];
-  }
-  const d = chooseMove(s, AI_PROFILES[bot], rng, { nodeLimit, timeMs: undefined });
+  if (bot === 'random') return legal[Math.floor(rng() * legal.length)];
+  const d = chooseFor(s, player, AI_PROFILES[bot], rng, { nodeLimit, timeMs: undefined });
   if (d.mistake) stats.mistakes++;
   stats.ms += d.ms;
   return d.move;
 }
 
-/** Kerusi 0 sentiasa mula; `aSeat` menentukan di mana karakter a duduk. */
+/** `aSeat` menentukan kerusi karakter a. Mula serentak (jika aktif) menentukan siapa mula. */
 function playGame(a: Bot, b: Bot, rng: Rng, openRng: Rng, aSeat: 0 | 1) {
   let s = createGame(rules);
-  for (let k = 0; k < openPlies && s.phase === 'playing'; k++) {
-    const m = legalMoves(s);
-    s = applyMove(s, m[Math.floor(openRng() * m.length)], { events: false }).state;
+  for (let k = 0; k < openPlies && s.phase !== 'gameOver'; k++) {
+    s = advance(s, (_s, _p, legal) => legal[Math.floor(openRng() * legal.length)], {
+      events: false,
+    }).state;
   }
   const bots: [Bot, Bot] = aSeat === 0 ? [a, b] : [b, a];
-  const stats = [
+  const stats: [Stats, Stats] = [
     { mistakes: 0, moves: 0, ms: 0 },
     { mistakes: 0, moves: 0, ms: 0 },
   ];
   let moves = 0;
+  let starter: 0 | 1 | null = rules.simultaneousStart ? null : rules.firstPlayer;
   while (s.phase !== 'gameOver') {
-    if (s.phase === 'roundOver') {
-      s = startNextRound(s);
-      continue;
-    }
-    const p = s.current;
-    s = applyMove(s, move(bots[p], s, rng, stats[p]), { events: false }).state;
-    moves++;
+    const wasSimul = s.phase === 'simultaneous';
+    s = advance(
+      s,
+      (st, p, legal) => {
+        moves++;
+        return move(bots[p], st, p, legal, rng, stats[p]);
+      },
+      { events: false },
+    ).state;
+    if (wasSimul && s.phase !== 'simultaneous' && starter === null) starter = s.roundStarter;
   }
   const n = rules.holesPerSide;
   const houses = [s.board[n], s.board[2 * n + 1]];
@@ -89,6 +81,7 @@ function playGame(a: Bot, b: Bot, rng: Rng, openRng: Rng, aSeat: 0 | 1) {
   const bIdx = 1 - aSeat;
   return {
     winner,
+    aStarted: starter === aSeat,
     rounds: s.round,
     moves,
     stats: [stats[aIdx], stats[bIdx]],
@@ -103,6 +96,7 @@ function match(a: Bot, b: Bot) {
   let moves = 0;
   let rounds = 0;
   let diff = 0;
+  let starterWins = 0;
   const st = { aMs: 0, aMoves: 0, aMist: 0, bMs: 0, bMoves: 0, bMist: 0 };
   for (let g = 0; g < games; g++) {
     const r = playGame(
@@ -115,6 +109,7 @@ function match(a: Bot, b: Bot) {
     if (r.winner === 0) wa++;
     else if (r.winner === 1) wb++;
     else draws++;
+    if ((r.winner === 0 && r.aStarted) || (r.winner === 1 && !r.aStarted)) starterWins++;
     moves += r.moves;
     rounds += r.rounds;
     diff += r.houses[0] - r.houses[1];
@@ -131,6 +126,7 @@ function match(a: Bot, b: Bot) {
       `${a.padEnd(8)} vs ${b.padEnd(8)}`,
       `menang ${pct(wa).padStart(4)} / ${pct(wb).padStart(4)}  seri ${pct(draws).padStart(4)}`,
       `beza ${(diff / games).toFixed(1).padStart(6)}`,
+      `pemula menang ${pct(starterWins).padStart(4)}`,
       `langkah ${(moves / games).toFixed(0).padStart(4)}  pusingan ${(rounds / games).toFixed(1)}`,
       `ms/langkah ${(st.aMs / st.aMoves || 0).toFixed(1)}/${(st.bMs / st.bMoves || 0).toFixed(1)}`,
       `silap ${pct(st.aMist / Math.max(1, st.aMoves / games))}/${pct(st.bMist / Math.max(1, st.bMoves / games))}`,
@@ -145,6 +141,8 @@ console.log('(kiri = karakter pertama; beza = purata buah rumah kiri − kanan)'
 if (mode === 'all') {
   for (let i = 0; i < ORDER.length; i++)
     for (let j = i + 1; j < ORDER.length; j++) match(ORDER[j], ORDER[i]);
+} else if (mode === 'self') {
+  for (const c of ['siti', 'qayyum', 'intan'] as const) match(c, c);
 } else if (mode === 'intan') {
   for (const c of ORDER.slice(0, -1)) match('intan', c);
 } else {

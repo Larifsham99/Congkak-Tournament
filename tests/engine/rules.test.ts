@@ -11,14 +11,18 @@ import {
 } from '../../src/engine';
 import { stateWith } from './helpers';
 
+/** Giliran bergilir sejak awal (tanpa mula serentak) untuk ujian peraturan asas. */
+const TURN = { ...TRADITIONAL_RULES, simultaneousStart: false };
+
 // Indeks (7 lubang): P0 lubang 0–6, rumah P0 = 7, P1 lubang 8–14, rumah P1 = 15.
 
 describe('permulaan', () => {
   it('papan tradisional: 7×7 setiap pemain, rumah kosong, 98 buah', () => {
-    const s = createGame();
+    const s = createGame(TURN);
     expect(s.board).toEqual([7, 7, 7, 7, 7, 7, 7, 0, 7, 7, 7, 7, 7, 7, 7, 0]);
     expect(countAll(s)).toBe(98);
     expect(legalMoves(s)).toEqual([0, 1, 2, 3, 4, 5, 6]);
+    expect(createGame().phase).toBe('simultaneous'); // tradisional: mula serentak
   });
 
   it('menolak konfigurasi tidak sah', () => {
@@ -28,7 +32,7 @@ describe('permulaan', () => {
 
 describe('agihan', () => {
   it('buah terakhir di rumah sendiri → giliran tambahan', () => {
-    const r = applyMove(createGame(), 0);
+    const r = applyMove(createGame(TURN), 0);
     expect(r.state.board.slice(0, 8)).toEqual([0, 8, 8, 8, 8, 8, 8, 1]);
     expect(r.extraTurn).toBe(true);
     expect(r.state.current).toBe(0);
@@ -160,22 +164,23 @@ describe('pusingan & tamat permainan', () => {
 
 describe('keselamatan', () => {
   it('menolak langkah tidak sah', () => {
-    const s = createGame();
+    const s = createGame(TURN);
     expect(() => applyMove(s, 8)).toThrow(); // lubang lawan
+    expect(() => applyMove(createGame(), 0)).toThrow(); // fasa serentak
     expect(() => applyMove(s, 7)).toThrow(); // rumah
     const empty = stateWith({ 1: 3, 9: 1 });
     expect(() => applyMove(empty, 0)).toThrow(); // lubang kosong
   });
 
   it('tidak mengubah keadaan input', () => {
-    const s = createGame();
+    const s = createGame(TURN);
     const before = JSON.stringify(s);
     applyMove(s, 3);
     expect(JSON.stringify(s)).toBe(before);
   });
 
   it('keadaan boleh disimpan sebagai JSON dan disambung semula', () => {
-    const s = applyMove(createGame(), 0).state;
+    const s = applyMove(createGame(TURN), 0).state;
     const restored = JSON.parse(JSON.stringify(s));
     expect(applyMove(restored, 2).state).toEqual(applyMove(s, 2).state);
   });

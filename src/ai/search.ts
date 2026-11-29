@@ -15,6 +15,8 @@ export interface SearchOptions {
   /** Had nod (deterministik, untuk ujian & simulasi). */
   nodeLimit?: number;
   weights: EvalWeights;
+  /** Sudut pandangan skor (lalai: pemain semasa di akar). */
+  perspective?: Player;
 }
 
 export interface MoveScore {
@@ -47,7 +49,7 @@ const now = () => (typeof performance !== 'undefined' ? performance.now() : Date
 
 export function search(root: GameState, opts: SearchOptions): SearchResult {
   const start = now();
-  const me: Player = root.current;
+  const me: Player = opts.perspective ?? root.current;
   const deadline = opts.timeMs !== undefined ? start + opts.timeMs : Number.POSITIVE_INFINITY;
   const nodeLimit = opts.nodeLimit ?? Number.POSITIVE_INFINITY;
   const tt = new Map<string, TTEntry>();
@@ -139,4 +141,19 @@ export function search(root: GameState, opts: SearchOptions): SearchResult {
   }
 
   return { scores, depth: depthDone, nodes, ms: now() - start };
+}
+
+/**
+ * Nilai sesuatu kedudukan dari sudut pandangan `me` (maks jika giliran `me`, min jika lawan).
+ * Kedudukan bukan fasa bermain dinilai secara statik.
+ */
+export function positionValue(
+  s: GameState,
+  me: Player,
+  opts: SearchOptions,
+): { value: number; nodes: number } {
+  if (s.phase !== 'playing') return { value: evaluate(s, me, opts.weights), nodes: 1 };
+  const r = search(s, { ...opts, perspective: me });
+  const value = s.current === me ? r.scores[0].score : r.scores[r.scores.length - 1].score;
+  return { value, nodes: r.nodes };
 }

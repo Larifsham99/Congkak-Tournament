@@ -7,7 +7,22 @@ import { boardSize, holesOf, houseOf, opposite, other, ownerOf, type Player } fr
 import { type RulesConfig, TRADITIONAL_RULES, validateConfig } from './config';
 import type { GameEvent, TurnEndReason } from './events';
 
-export type Phase = 'playing' | 'roundOver' | 'gameOver';
+export type Phase = 'simultaneous' | 'playing' | 'roundOver' | 'gameOver';
+
+export type SimulStatus = 'choose' | 'sowing' | 'dead';
+
+/** Keadaan fasa mula serentak (pusingan 1). Lihat simultaneous.ts. */
+export interface SimulState {
+  /** Buah dalam genggaman setiap pemain. */
+  hands: [number, number];
+  /** Kedudukan terakhir genggaman setiap pemain. */
+  pos: [number, number];
+  status: [SimulStatus, SimulStatus];
+  passedHouse: [boolean, boolean];
+  /** Detik (tick) pemain itu "mati"; -1 jika belum. */
+  deadAt: [number, number];
+  tick: number;
+}
 
 export interface GameState {
   config: RulesConfig;
@@ -25,6 +40,8 @@ export interface GameState {
   nextRoundStarter: Player | null;
   /** Bilangan langkah (pilihan lubang) sejak permulaan permainan. */
   moveNumber: number;
+  /** Ada hanya semasa phase = 'simultaneous'. */
+  simul: SimulState | null;
 }
 
 export interface MoveResult {
@@ -58,16 +75,39 @@ export function createGame(config: RulesConfig = TRADITIONAL_RULES): GameState {
     burnt: new Array<boolean>(boardSize(n)).fill(false),
     current: config.firstPlayer,
     round: 1,
-    phase: 'playing',
+    phase: config.simultaneousStart ? 'simultaneous' : 'playing',
     winner: null,
     roundStarter: config.firstPlayer,
     nextRoundStarter: null,
     moveNumber: 0,
+    simul: config.simultaneousStart
+      ? {
+          hands: [0, 0],
+          pos: [0, 0],
+          status: ['choose', 'choose'],
+          passedHouse: [false, false],
+          deadAt: [-1, -1],
+          tick: 0,
+        }
+      : null,
   };
 }
 
 export function cloneState(s: GameState): GameState {
-  return { ...s, config: { ...s.config }, board: s.board.slice(), burnt: s.burnt.slice() };
+  return {
+    ...s,
+    config: { ...s.config },
+    board: s.board.slice(),
+    burnt: s.burnt.slice(),
+    simul: s.simul && {
+      hands: [...s.simul.hands],
+      pos: [...s.simul.pos],
+      status: [...s.simul.status],
+      passedHouse: [...s.simul.passedHouse],
+      deadAt: [...s.simul.deadAt],
+      tick: s.simul.tick,
+    },
+  };
 }
 
 /** Jumlah buah di lubang-lubang milik pemain. */
@@ -81,10 +121,15 @@ export function houseSeeds(s: GameState, p: Player): number {
   return s.board[houseOf(p, s.config.holesPerSide)];
 }
 
-/** Lubang yang sah dipilih oleh pemain semasa. */
+/** Lubang pemain p yang berisi & tidak hangus. */
+export function holesWithSeeds(s: GameState, p: Player): number[] {
+  return holesOf(p, s.config.holesPerSide).filter((i) => !s.burnt[i] && s.board[i] > 0);
+}
+
+/** Lubang yang sah dipilih oleh pemain semasa (fasa bermain biasa). */
 export function legalMoves(s: GameState): number[] {
   if (s.phase !== 'playing') return [];
-  return holesOf(s.current, s.config.holesPerSide).filter((i) => !s.burnt[i] && s.board[i] > 0);
+  return holesWithSeeds(s, s.current);
 }
 
 export function isLegalMove(s: GameState, hole: number): boolean {
@@ -92,7 +137,7 @@ export function isLegalMove(s: GameState, hole: number): boolean {
 }
 
 /** Kedudukan seterusnya bagi agihan pemain p: melangkau rumah lawan & lubang hangus. */
-function nextPos(s: GameState, pos: number, p: Player): number {
+export function nextPos(s: GameState, pos: number, p: Player): number {
   const n = s.config.holesPerSide;
   const size = boardSize(n);
   const enemyHouse = houseOf(other(p), n);
@@ -201,7 +246,7 @@ function compareHouses(s: GameState): Player | 'draw' {
 }
 
 /** Tamatkan pusingan: buah yang tinggal di lubang masuk ke rumah pemiliknya. */
-function endRound(s: GameState, emit: (e: GameEvent) => void): void {
+export function endRound(s: GameState, emit: (e: GameEvent) => void): void {
   const n = s.config.holesPerSide;
   const collected: [number, number] = [0, 0];
   for (const p of [0, 1] as const) {
@@ -269,5 +314,6 @@ export function startNextRound(input: GameState): GameState {
 
 /** Jumlah semua buah di papan (untuk semakan invarian). */
 export function countAll(s: GameState): number {
-  return s.board.reduce((a, b) => a + b, 0);
+  const inHands = s.simul ? s.simul.hands[0] + s.simul.hands[1] : 0;
+  return s.board.reduce((a, b) => a + b, 0) + inHands;
 }

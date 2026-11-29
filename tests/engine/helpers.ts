@@ -10,5 +10,7 @@ export function stateWith(
   for (const [i, v] of Object.entries(seeds)) s.board[Number(i)] = v;
   for (const i of opts.burnt ?? []) s.burnt[i] = true;
   s.current = opts.current ?? 0;
+  s.phase = 'playing';
+  s.simul = null;
   return s;
 }

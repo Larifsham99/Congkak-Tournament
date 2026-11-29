@@ -14,6 +14,8 @@ Storage (Dexie) · Audio (Howler) · Progression
 - `board.ts` — geometri & indeks
 - `events.ts` — `GameEvent` untuk animasi
 - `rules.ts` — `createGame`, `legalMoves`, `applyMove`, `startNextRound`
+- `simultaneous.ts` — fasa mula serentak: `simulPending`, `simulLegalMoves`, `applySimultaneous(state, {0?: hole, 1?: hole})`
+- `advance.ts` — `advance(state, chooser)`: maju satu titik keputusan dalam apa jua fasa (simulasi, ujian, pengawal)
 - API tulen: `applyMove(state, hole, { events })` → `{ state, events, extraTurn }`. `events: false` untuk carian AI.
 - `GameState` ialah JSON biasa → terus boleh disimpan (save game).
 
@@ -21,7 +23,7 @@ Storage (Dexie) · Audio (Howler) · Progression
 - `evaluate.ts` — penilaian heuristik (beza rumah, buah di lubang, peluang giliran tambahan, buah terdedah, mobiliti); pemberat per karakter
 - `search.ts` — minimax + alpha-beta + iterative deepening + transposition table; had masa & had nod. Skor tepat setiap langkah akar (untuk model silap)
 - `personalities.ts` — 8 profil: kedalaman, masa fikir, pemberat, bias gaya (tembak/giliran tambahan), kadar silap, kerugian silap maksimum, variasi, "bermurah hati" apabila mendahului
-- `choose.ts` — keputusan akhir: carian → bias gaya → silap munasabah (hanya langkah dalam `maxMistakeLoss`) → variasi
+- `choose.ts` — `chooseFor(state, player, …)` untuk semua fasa (fasa serentak: nilai papan seolah-olah gilirannya sendiri); keputusan akhir: carian → bias gaya → silap munasabah (hanya langkah dalam `maxMistakeLoss`) → variasi
 - `worker.ts` + `client.ts` + `protocol.ts` — Web Worker; fallback thread utama
 - RNG: `src/services/rng.ts` (berbenih untuk simulasi; `crypto` untuk permainan sebenar & undian)
 

@@ -15,7 +15,9 @@ export interface RulesConfig {
   multiRound: boolean;
   /** Had keselamatan bilangan pusingan (mod pelbagai pusingan). */
   maxRounds: number;
-  /** Pemain yang memulakan pusingan pertama. */
+  /** Pusingan 1 dimulakan serentak oleh kedua-dua pemain (tradisional). */
+  simultaneousStart: boolean;
+  /** Pemain yang memulakan pusingan pertama (jika tidak serentak) / pemecah seri. */
   firstPlayer: 0 | 1;
 }
 
@@ -26,6 +28,7 @@ export const TRADITIONAL_RULES: Readonly<RulesConfig> = Object.freeze({
   captureRequiresLap: true,
   multiRound: true,
   maxRounds: 30,
+  simultaneousStart: true,
   firstPlayer: 0,
 });
 

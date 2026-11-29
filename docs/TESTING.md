@@ -8,14 +8,17 @@
 Keputusan terkini (2026-11-29): 22/22 lulus. Statistik rawak: Mod Pantas ~60 langkah/permainan; rantaian terpanjang 309 agihan; 0 kitaran; ~4 µs/langkah.
 
 ## AI
+- `tests/engine/simultaneous.test.ts` — fasa mula serentak (pilihan, giliran tambahan serentak, siapa mula, pemecah seri, susunan adil, JSON).
 - `tests/ai/ai.test.ts` — taktik (tembak besar, giliran tambahan), langkah sentiasa sah (property), silap ≤ `maxMistakeLoss`, boleh diulang dengan benih, had nod/masa, kadar silap > 0 untuk semua.
 - Web Worker disahkan dalam Chromium (Playwright): Mak Intan mencapai kedalaman 8 dalam had 600 ms dari kedudukan permulaan.
-- `npm run sim` — pilihan: `--rules quick|traditional`, `--games N`, `--pairs ladder|all|intan`, `--nodes N`, `--open K`, `--seed S`.
+- `npm run sim` — pilihan: `--rules quick|traditional`, `--games N`, `--pairs ladder|all|intan|self`, `--nodes N`, `--open K`, `--seed S`.
 
-### Kalibrasi terkini (2026-11-29)
-Mod Pantas, 40 permainan/pasangan, 30k nod, `--open 4` (menang kiri / kanan):
-nurul–rawak 80/18 · raudhah–nurul 93/5 · siti–raudhah 65/30 · paan–siti 45/48 · qayyum–paan 70/30 · balqis–qayyum 50/50 · alia–balqis 53/48 · intan–alia 50/50.
-
-Tradisional, 8 permainan/pasangan, 20k nod, `--open 4` (Mak Intan menang): nurul 100% · raudhah 100% · siti 88% · paan 100% · qayyum 75% · balqis 63% · alia 63%. Purata 74–124 langkah, 3.8–5.3 pusingan.
-Kadar silap sebenar: Nurul ~25–33%, Mak Intan ~2–6%.
-Tanpa `--open`, pemain pertama menang 100% (lihat DECISIONS.md).
+### Kalibrasi terkini (2026-11-29, dengan mula serentak)
+Tradisional, 10 permainan/pasangan, 20k nod (menang kiri / kanan; "pemula" = giliran biasa pertama):
+- Tangga: nurul–rawak 80/20 · raudhah–nurul 100/0 · siti–raudhah 100/0 · paan–siti 30/70 · qayyum–paan 80/20 · balqis–qayyum 70/30 · alia–balqis 60/40 · intan–alia 70/30
+- Mak Intan menang: nurul 100% · raudhah 90% · siti 90% · paan 100% · qayyum 60% · balqis 60% · alia 70%
+- Sesama sendiri, pemula menang: siti 50% · qayyum 40% · intan 30% (tiada kelebihan pemula)
+- Mod Pantas sesama sendiri, pemula menang: siti 80% · qayyum 85% · intan 100%
+- Kadar silap sebenar: Nurul ~26–36%, Mak Intan ~3–4%
+- Panjang: 69–437 langkah, 3–17 pusingan (permainan sesama kuat lebih panjang)
+- Browser (Chromium, Worker): Mak Intan memilih lubang fasa serentak dalam ~270 ms

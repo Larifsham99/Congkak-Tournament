@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 — 2026-11-29
+- Mula serentak pusingan 1 (`src/engine/simultaneous.ts`), `advance()` untuk semua fasa
+- AI fasa serentak: simulasi gabungan pilihan sendiri × lawan (`chooseFor`)
+- Simulasi: `--pairs self`, statistik "pemula menang"; kalibrasi semula
+
 ## 0.2.0 — 2026-11-29
 - AI: minimax + alpha-beta + iterative deepening + transposition table (`src/ai/`)
 - 8 personaliti karakter dengan silap munasabah & mod bermurah hati
