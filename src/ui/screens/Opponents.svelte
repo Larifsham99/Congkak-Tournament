@@ -174,7 +174,12 @@ const TABS: [Tab, string][] = [
       {:else}
         <button class="btn big pink" disabled={eligible.length === 0} onclick={() => wheel?.spin()}>PUTAR RODA</button>
       {/if}
-      <p class="hint">{p.freeMode ? 'Mod bebas: semua karakter dalam roda.' : 'Hanya karakter yang telah dibuka.'}</p>
+      <p class="hint">
+        {p.freeMode ? 'Mod bebas: semua karakter dalam roda.' : 'Hanya karakter yang telah dibuka.'}
+        {#if eligible.length < 3 && !p.freeMode}
+          Tewaskan lebih ramai karakter, atau aktifkan <button class="link" onclick={() => (tab = 'history')}>Mod bebas</button> untuk roda penuh.
+        {/if}
+      </p>
     </section>
   {:else}
     <section class="hist">
@@ -214,6 +219,7 @@ const TABS: [Tab, string][] = [
 
 <style>
   .scr {
+    grid-template-columns: minmax(0, 1fr);
     max-width: 880px;
     margin: 0 auto;
     padding: 16px 16px 40px;
@@ -362,6 +368,14 @@ const TABS: [Tab, string][] = [
   }
   .hint {
     opacity: 0.75;
+  }
+  .link {
+    border: 0;
+    background: none;
+    padding: 0;
+    color: var(--emas);
+    text-decoration: underline;
+    font-weight: 700;
   }
   .warn {
     color: #ff9ec7;

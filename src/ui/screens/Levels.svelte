@@ -56,6 +56,7 @@ const p = $derived(progress.profile);
 
 <style>
   .scr {
+    grid-template-columns: minmax(0, 1fr);
     max-width: 640px;
     margin: 0 auto;
     padding: 16px 16px 40px;

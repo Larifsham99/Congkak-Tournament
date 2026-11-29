@@ -7,9 +7,18 @@
 
 Keputusan terkini (2026-11-29): 22/22 lulus. Statistik rawak: Mod Pantas ~60 langkah/permainan; rantaian terpanjang 309 agihan; 0 kitaran; ~4 µs/langkah.
 
+## Ringkasan v1.0.0
+- `npm test`: 52 ujian (enjin, mula serentak, AI, pengawal, save, progression) — lulus
+- `npm run e2e`: aliran penuh pada Pixel 7 — lulus
+- `npm run check` & `npm run lint`: 0 ralat
+- Offline (build produksi): app, AI (Worker), fon dan permainan berfungsi tanpa internet
+
+## Progression
+- `tests/game/progression.test.ts` — level/XP, bintang, unlock karakter, Mak Intan → Royal Gold, leaderboard 2P, misi harian deterministik & dituntut sekali, migrasi profil.
+
 ## Permainan & UI
 - `tests/game/controller.test.ts` — pengawal: 2P serentak hingga tamat, lawan AI hingga tamat, kunci semasa animasi, pengesahan save.
-- `npm run e2e` (`tests/e2e/smoke.cjs`) — telefon (Pixel 7): 2P mula serentak, keluar; lawan Mak Intan (Pantas) hingga tamat dengan muat semula + sambung di tengah; save dipadam selepas tamat; tiada ralat konsol.
+- `npm run e2e` (`tests/e2e/smoke.cjs`) — telefon (Pixel 7): modal selamat datang → tutorial 10 langkah (termasuk demo tekan lubang) → 2P mula serentak & keluar → Roda Bertuah + Mod bebas → lawan Mak Intan (Pantas) hingga tamat dengan muat semula + sambung → pop-up ganjaran → sejarah di Scoreboard → semua skrin lain; semak tiada limpahan mendatar & tiada ralat konsol. Gagal → `e2e-failure.png`.
 - Disemak secara visual (screenshot telefon & desktop): menu, pilih lawan, papan semasa animasi, modal pusingan tamat.
 
 ## AI

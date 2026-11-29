@@ -2,6 +2,7 @@
  * Maklum balas permainan: bunyi, ekspresi & dialog karakter, petua kali pertama.
  * Dipanggil oleh GameController melalui onEvent.
  */
+import type { AiDecision } from '../ai/choose';
 import type { CharacterId } from '../ai/personalities';
 import type { Expression } from '../data/avatars';
 import { type DialogSituation, line } from '../data/dialog';
@@ -58,6 +59,17 @@ const HINTS: Record<string, string> = {
 function hint(ctrl: GameController, id: keyof typeof HINTS, p: Player) {
   if (!ctrl.isHuman(p)) return;
   if (markHint(id)) ctrl.toast(HINTS[id], p, 'tip');
+}
+
+/** Dialog semasa AI berfikir / tersilap (jarang, supaya tidak mengganggu). */
+export function onAi(
+  phase: 'start' | 'decided',
+  p: Player,
+  ctrl: GameController,
+  d?: AiDecision,
+): void {
+  if (phase === 'start' && Math.random() < 0.12) say(ctrl, p, 'thinking');
+  if (phase === 'decided' && d?.mistake && Math.random() < 0.5) say(ctrl, p, 'aiMistake');
 }
 
 export function onGameEvent(e: GameEvent, ctrl: GameController, mover: Player): void {

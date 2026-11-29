@@ -35,6 +35,8 @@ export interface ControllerOptions {
   onSettled?: (setup: MatchSetup, state: GameState, ctrl: GameController) => void;
   /** Dipanggil untuk setiap event semasa animasi (audio, dialog, petua). */
   onEvent?: (e: GameEvent, ctrl: GameController, mover: Player) => void;
+  /** Dipanggil apabila AI mula berfikir dan apabila keputusan dibuat (dialog karakter). */
+  onAi?: (phase: 'start' | 'decided', p: Player, ctrl: GameController, d?: AiDecision) => void;
 }
 
 export interface Hand {
@@ -205,9 +207,11 @@ export class GameController {
     const character = this.setup.players[p].character;
     if (!this.ai || !character) return null;
     this.thinking = p;
+    this.opts.onAi?.('start', p, this);
     try {
       const minMs = this.opts.minThinkMs ?? 600;
       const [d] = await Promise.all([this.ai.think(this.state, character, p), sleep(minMs)]);
+      this.opts.onAi?.('decided', p, this, d);
       return d;
     } catch {
       // Sandaran: pilih lubang sah pertama supaya permainan tidak tersekat.

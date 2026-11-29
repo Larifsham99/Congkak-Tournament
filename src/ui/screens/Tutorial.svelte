@@ -1,6 +1,6 @@
 <script lang="ts">
 /** Tutorial interaktif 10 langkah. Demo menggunakan enjin sebenar (bukan animasi palsu). */
-import { onDestroy } from 'svelte';
+import { onDestroy, untrack } from 'svelte';
 import { fly } from 'svelte/transition';
 import { CHARACTER_LOOKS } from '../../data/avatars';
 import { applyMove, createGame, type GameState, TRADITIONAL_RULES } from '../../engine';
@@ -111,9 +111,10 @@ function load() {
   done = false;
   msg = '';
 }
+// Muat semula demo hanya apabila langkah berubah (bukan apabila keadaan demo berubah).
 $effect(() => {
   void i;
-  load();
+  untrack(load);
 });
 onDestroy(() => timers.forEach(clearTimeout));
 
@@ -124,29 +125,26 @@ function tap(h: number) {
   const d = demoState.board.slice();
   display = d;
   let t = 0;
+  const at = (ms: number, fn: () => void) => {
+    t += ms;
+    timers.push(setTimeout(fn, t));
+  };
   for (const e of r.events) {
-    if (e.type === 'pickup') timers.push(setTimeout(() => (display[e.pos] = 0), (t += 250)));
+    if (e.type === 'pickup')
+      at(250, () => {
+        display[e.pos] = 0;
+      });
     if (e.type === 'sow')
-      timers.push(
-        setTimeout(
-          () => {
-            display[e.pos]++;
-            sfx('seed');
-          },
-          (t += 180),
-        ),
-      );
+      at(180, () => {
+        display[e.pos]++;
+        sfx('seed');
+      });
     if (e.type === 'capture')
-      timers.push(
-        setTimeout(
-          () => {
-            display = r.state.board.slice();
-            sfx('capture');
-          },
-          (t += 400),
-        ),
-      );
-    if (e.type === 'extraTurn') timers.push(setTimeout(() => sfx('extra'), t + 100));
+      at(400, () => {
+        display = r.state.board.slice();
+        sfx('capture');
+      });
+    if (e.type === 'extraTurn') at(100, () => sfx('extra'));
   }
   timers.push(
     setTimeout(() => {

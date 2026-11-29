@@ -43,6 +43,7 @@ body {
   background-color: var(--page-b, var(--malam));
   color: var(--krim);
   overscroll-behavior: none;
+  overflow-x: clip;
 }
 
 h1,

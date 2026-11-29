@@ -31,7 +31,9 @@ function arc(i: number): string {
 }
 function labelPos(i: number) {
   const a = (((i + 0.5) * seg - 90) * Math.PI) / 180;
-  return { x: 62 * Math.cos(a), y: 62 * Math.sin(a), rot: (i + 0.5) * seg };
+  const deg = (i + 0.5) * seg;
+  // Teks jejari (dari pusat ke luar); separuh kiri dipusing supaya tidak terbalik.
+  return { x: 60 * Math.cos(a), y: 60 * Math.sin(a), rot: deg <= 180 ? deg - 90 : deg + 90 };
 }
 
 const ease = (x: number) => 1 - (1 - x) ** 4;
@@ -118,7 +120,7 @@ export function spin(): void {
   .lbl {
     font-family: var(--font-title);
     font-weight: 800;
-    font-size: 13px;
+    font-size: 12px;
     fill: #fff;
     paint-order: stroke;
     stroke: rgb(0 0 0 / 0.35);

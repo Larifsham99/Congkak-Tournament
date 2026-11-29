@@ -113,8 +113,8 @@ const NOTE = (semi: number) => 440 * 2 ** (semi / 12);
 
 export function sfx(name: Sfx): void {
   const c = ensure();
-  if (!c || c.state !== 'running' || vol.muted) return;
-  const t = c.currentTime + 0.005;
+  if (c?.state !== 'running' || vol.muted) return;
+  const t = (c as AudioContext).currentTime + 0.005;
   switch (name) {
     case 'click':
       tone(880, t, 0.05, { type: 'triangle', gain: 0.15 });
@@ -136,9 +136,9 @@ export function sfx(name: Sfx): void {
       tone(320, t, 0.08, { type: 'triangle', gain: 0.12, to: 480 });
       break;
     case 'capture':
-      [0, 4, 7, 12].forEach((s, i) =>
-        tone(NOTE(s + 3), t + i * 0.06, 0.22, { type: 'square', gain: 0.08 }),
-      );
+      [0, 4, 7, 12].forEach((s, i) => {
+        tone(NOTE(s + 3), t + i * 0.06, 0.22, { type: 'square', gain: 0.08 });
+      });
       noise(t, 0.2, 0.2, 900);
       break;
     case 'extra':
@@ -149,14 +149,14 @@ export function sfx(name: Sfx): void {
       tone(260, t, 0.18, { type: 'triangle', gain: 0.15, to: 180 });
       break;
     case 'win':
-      [0, 4, 7, 12, 16, 19, 24].forEach((s, i) =>
-        tone(NOTE(s + 3), t + i * 0.09, 0.35, { type: 'triangle', gain: 0.18 }),
-      );
+      [0, 4, 7, 12, 16, 19, 24].forEach((s, i) => {
+        tone(NOTE(s + 3), t + i * 0.09, 0.35, { type: 'triangle', gain: 0.18 });
+      });
       break;
     case 'lose':
-      [7, 3, 0, -5].forEach((s, i) =>
-        tone(NOTE(s), t + i * 0.16, 0.3, { type: 'sine', gain: 0.18 }),
-      );
+      [7, 3, 0, -5].forEach((s, i) => {
+        tone(NOTE(s), t + i * 0.16, 0.3, { type: 'sine', gain: 0.18 });
+      });
       break;
     case 'tick':
       tone(1400, t, 0.025, { type: 'square', gain: 0.06 });
@@ -168,7 +168,9 @@ export function sfx(name: Sfx): void {
       noise(t, 0.3, 0.4, 200);
       break;
     case 'achievement':
-      [12, 16, 19, 24, 28].forEach((s, i) => tone(NOTE(s), t + i * 0.05, 0.3, { gain: 0.12 }));
+      [12, 16, 19, 24, 28].forEach((s, i) => {
+        tone(NOTE(s), t + i * 0.05, 0.3, { gain: 0.12 });
+      });
       break;
     case 'whoosh':
       noise(t, 0.25, 0.2, 1200);

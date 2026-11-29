@@ -35,6 +35,14 @@ Storage (Dexie) · Audio (Howler) · Progression
 - `src/data/characters.ts` — profil paparan 8 karakter
 - `src/ui/screens/` — Home, SetupAi, Setup2p, Play · `src/ui/components/` — Board, Pit, Modal, Avatar, RulesPicker
 - Navigasi: keadaan `screen` dalam `App.svelte` (tiada router)
+- `src/game/progression.ts` — profil, XP/level (`xpForNext = 100 + 50·(L−1)`), bintang (beza ≥20/≥40), unlock karakter (tewaskan sebelumnya), unlock tema, misi harian, lencana, leaderboard tempatan, sejarah (100 terakhir). Tulen & diuji.
+- `src/game/progress.svelte.ts` — kedai reaktif + simpan (Dexie `profile`, debounce 250 ms), baris gilir pop-up ganjaran
+- `src/game/feedback.svelte.ts` — bunyi, ekspresi avatar, dialog karakter (dihadkan 1 setiap 3.5 s), petua kali pertama
+- `src/services/audio.ts` — Web Audio: kesan bunyi sintesis + muzik latar pentatonik; satu konteks, satu gelung muzik, bunyi buah dihadkan kadar
+- `src/data/` — `characters`, `avatars` (rupa SVG parametrik), `dialog`, `themes` (10), `achievements` (16), `missions`
+- Skrin: Home (hab), Opponents (Pilih Sendiri / Undian Rawak / Roda Bertuah / Sejarah), Levels, Profile, Scoreboard, Themes, Achievements, Settings, Tutorial, Setup2p, Play
+- Komponen: Avatar (ilustrasi SVG + 7 ekspresi), Wheel (keputusan `secureInt` sebelum animasi), CharIntro (kesan Boss), RewardPopups, RulesSheet, ScreenHeader, Modal, Board, Pit
+- PWA: `registerSW` (prompt kemas kini), ikon PNG 192/512/maskable/apple-touch
 
 ## Indeks papan (N = 7)
 ```

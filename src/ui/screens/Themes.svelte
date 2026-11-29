@@ -54,6 +54,7 @@ const bname = (id: string) => achievementById(id)?.title ?? id;
 
 <style>
   .scr {
+    grid-template-columns: minmax(0, 1fr);
     max-width: 880px;
     margin: 0 auto;
     padding: 16px 16px 40px;
@@ -78,7 +79,14 @@ const bname = (id: string) => achievementById(id)?.title ?? id;
     box-shadow: 0 0 0 2px var(--emas);
   }
   .locked .preview {
-    filter: grayscale(0.85) brightness(0.6);
+    filter: saturate(0.85) brightness(0.8);
+  }
+  .locked .preview::after {
+    content: '🔒';
+    position: absolute;
+    left: 10px;
+    top: 6px;
+    font-size: 1.1rem;
   }
   .preview {
     position: relative;

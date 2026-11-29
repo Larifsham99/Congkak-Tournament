@@ -23,3 +23,11 @@
 | 2026-11-29 | GSAP belum dipasang: animasi MVP guna event playback + CSS | Cukup untuk MVP; GSAP dinilai semula dalam fasa visual |
 | 2026-11-29 | Save dalam Dexie `kv` (satu slot `save:current`), tetapan dalam localStorage | Data kecil; skema berversi |
 | 2026-11-29 | Menu utama hanya memaparkan ciri yang berfungsi | Arahan pemilik: tiada butang tidak berfungsi |
+| 2026-11-29 | Audio disintesis dengan Web Audio, bukan Howler + fail audio | Tiada isu lesen, 0 KB aset, offline; satu AudioContext & satu gelung muzik elak pertindihan |
+| 2026-11-29 | GSAP tidak dipasang | Roda guna requestAnimationFrame + easing; animasi lain CSS/Svelte. Jimat ~25 KB |
+| 2026-11-29 | Ilustrasi karakter = SVG parametrik (`Look` + 7 ekspresi) | Ringan, konsisten, boleh ditambah; diluluskan |
+| 2026-11-29 | Unlock karakter: tewaskan karakter sebelumnya; "Mod bebas" buka semua untuk undian/pilih | Ikut spesifikasi roda (hanya karakter dibuka) + pilihan bebas |
+| 2026-11-29 | Statistik profil = perlawanan lawan AI; 2P → leaderboard tempatan ikut nama | Satu peranti, tiada akaun; jelas siapa pemilik profil |
+| 2026-11-29 | XP: menang 40 + 15×bintang karakter + 10×bintang; kalah 10 + 2×; seri 20 + 5×; 2P 15. Misi +30 XP/+20 mata | Ganjaran munasabah, tidak terlalu rumit |
+| 2026-11-29 | Undian & roda guna `secureInt` (crypto + rejection sampling); keputusan sebelum animasi | Adil & tidak dipengaruhi animasi |
+| 2026-11-29 | Tema = pemboleh ubah CSS pada `:root` | Tukar tema tanpa muat semula; 0 aset imej |

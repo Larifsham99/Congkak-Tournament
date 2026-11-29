@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.0 — 2026-11-29
+- Sistem undian: Undian Rawak, Roda Bertuah (adil, kesan Boss), Pilih Sendiri dengan kunci, Sejarah undian, kecualikan karakter, Mod bebas
+- Progression: XP/level, bintang, unlock karakter & tema, 16 lencana, misi harian, mata ganjaran, pop-up ganjaran
+- Skrin baharu: hab Home, Level & Cabaran, Profil (edit/reset), Scoreboard (statistik, leaderboard tempatan, sejarah), Koleksi Tema, Pencapaian, Tetapan, Tutorial interaktif
+- Visual: 10 tema papan, ilustrasi SVG 8 karakter + 8 avatar pemain dengan 7 ekspresi, pengenalan karakter & kesan Boss, confetti
+- Dialog karakter (intro, tembak, giliran tambahan, berfikir, tersilap, menang/kalah), petua kali pertama, bantuan peraturan dalam permainan
+- Audio Web Audio sintesis + muzik latar; kawalan kelantangan
+- PWA: ikon PNG, prompt kemas kini, indikator sedia offline
+- Ujian progression & E2E penuh
+
 ## 0.4.0 — 2026-11-29
 - Gameplay MVP: menu, pilih lawan, dua pemain, papan & animasi agihan, modal pusingan/keputusan, menu jeda
 - Simpan automatik & sambung (Dexie), indikator luar talian, fon & ikon (Fontsource, Lucide)

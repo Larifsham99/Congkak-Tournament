@@ -279,7 +279,8 @@ export function applyMatch(p: Profile, m: MatchInput, now = new Date()): Rewards
 
   if (m.setup.mode === 'ai' && character) {
     const c = characterById(character);
-    const rec = (p.perChar[character] ??= { wins: 0, losses: 0, draws: 0, stars: 0 });
+    if (!p.perChar[character]) p.perChar[character] = { wins: 0, losses: 0, draws: 0, stars: 0 };
+    const rec = p.perChar[character] as CharRecord;
     const lb = leader(p, m.setup.players[0].name);
     lb.games++;
     if (winner === 0) {

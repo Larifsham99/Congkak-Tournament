@@ -150,7 +150,7 @@ const dark = (c: string) => `color-mix(in srgb, ${c} 70%, black)`;
       {/if}
     </g>
   </svg>
-  {#if boss}<span class="crown" aria-hidden="true">👑</span>{/if}
+  {#if boss && look.headwear !== 'crownHijab'}<span class="crown" aria-hidden="true">👑</span>{/if}
 </div>
 
 <style>

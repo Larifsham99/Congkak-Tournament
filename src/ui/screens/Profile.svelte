@@ -106,6 +106,7 @@ function save() {
 
 <style>
   .scr {
+    grid-template-columns: minmax(0, 1fr);
     max-width: 720px;
     margin: 0 auto;
     padding: 16px 16px 40px;

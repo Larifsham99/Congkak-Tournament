@@ -1,7 +1,7 @@
 {
   "name": "congkak-legend",
   "private": true,
-  "version": "0.4.0",
+  "version": "1.0.0",
   "description": "CONGKAK LEGEND — permainan congkak tradisional premium, offline-first. Oleh MAWAR IKHLAS DIGITAL.",
   "type": "module",
   "scripts": {

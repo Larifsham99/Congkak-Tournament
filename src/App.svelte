@@ -9,7 +9,7 @@ import { CHARACTERS } from './data/characters';
 import { themeById } from './data/themes';
 import type { GameState } from './engine/rules';
 import { GameController } from './game/controller.svelte';
-import { onGameEvent, resetFeedback, say, setExpr } from './game/feedback.svelte';
+import { onAi, onGameEvent, resetFeedback, say, setExpr } from './game/feedback.svelte';
 import { loadProgress, persist, progress, recordMatch } from './game/progress.svelte';
 import { charWins, isCharUnlocked } from './game/progression';
 import { clearSave, loadGame, type SaveRecord, saveGame } from './game/save';
@@ -157,6 +157,7 @@ function begin(setup: MatchSetup, state?: SaveRecord['state']) {
       speed: settings.speed,
       onSettled,
       onEvent: onGameEvent,
+      onAi,
     },
     state,
   );
