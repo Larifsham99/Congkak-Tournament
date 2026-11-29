@@ -1,7 +1,7 @@
 {
   "name": "congkak-legend",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "CONGKAK LEGEND — permainan congkak tradisional premium, offline-first. Oleh MAWAR IKHLAS DIGITAL.",
   "type": "module",
   "scripts": {
@@ -14,7 +14,8 @@
     "lint": "biome check src tests scripts",
     "format": "biome format --write src tests",
     "stats": "tsx scripts/engine-stats.ts",
-    "sim": "tsx scripts/simulate.ts"
+    "sim": "tsx scripts/simulate.ts",
+    "e2e": "node tests/e2e/smoke.cjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
@@ -29,5 +30,11 @@
     "vite": "^8.4.0",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource/baloo-2": "^5.3.0",
+    "@fontsource/nunito": "^5.3.0",
+    "@lucide/svelte": "^1.84.0",
+    "dexie": "^4.4.7"
   }
 }

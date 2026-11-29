@@ -27,6 +27,15 @@ Storage (Dexie) · Audio (Howler) · Progression
 - `worker.ts` + `client.ts` + `protocol.ts` — Web Worker; fallback thread utama
 - RNG: `src/services/rng.ts` (berbenih untuk simulasi; `crypto` untuk permainan sebenar & undian)
 
+## Permainan & UI
+- `src/game/controller.svelte.ts` — `GameController`: tap → enjin → mainkan event (animasi pada `display`) → stabil → simpan → giliran AI / tunggu manusia. Mula serentak: `picks` dikumpul sehingga semua pemain yang menunggu memilih.
+- `src/game/save.ts` — simpan/sambung (`save:current` dalam IndexedDB), disahkan oleh `parseSave` (versi, saiz papan, jumlah buah, karakter)
+- `src/game/settings.svelte.ts` — kelajuan animasi (localStorage)
+- `src/services/db.ts` — Dexie (jadual `kv`), `requestPersistence()`
+- `src/data/characters.ts` — profil paparan 8 karakter
+- `src/ui/screens/` — Home, SetupAi, Setup2p, Play · `src/ui/components/` — Board, Pit, Modal, Avatar, RulesPicker
+- Navigasi: keadaan `screen` dalam `App.svelte` (tiada router)
+
 ## Indeks papan (N = 7)
 ```
         P1:  8   9  10  11  12  13  14

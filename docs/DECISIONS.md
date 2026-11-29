@@ -19,3 +19,7 @@
 | 2026-11-29 | **Mula serentak pusingan 1** (pilihan A pemilik). Pemain yang mati dahulu mendapat giliran biasa pertama | Menghapuskan kelebihan pemain pertama dalam mod tradisional (pemula menang 30–50% dalam perlawanan sesama sendiri, berbanding 100% sebelum ini) |
 | 2026-11-29 | AI fasa serentak mensimulasikan setiap gabungan pilihan sendiri × lawan, nilai = 50% purata + 50% kes terburuk | Anggaran "main seorang diri" menyebabkan Mak Intan kalah 90% kepada Qayyum |
 | 2026-11-29 | Mod tradisional dicadangkan sebagai mod utama cabaran AI; Mod Pantas untuk santai | Mod Pantas (1 pusingan) masih dikuasai pemula apabila pemain setara (80–100%) — tiada peluang bangkit |
+| 2026-11-29 | UI tanpa router; `screen` state dalam App.svelte | 4 skrin sahaja; kurang dependency |
+| 2026-11-29 | GSAP belum dipasang: animasi MVP guna event playback + CSS | Cukup untuk MVP; GSAP dinilai semula dalam fasa visual |
+| 2026-11-29 | Save dalam Dexie `kv` (satu slot `save:current`), tetapan dalam localStorage | Data kecil; skema berversi |
+| 2026-11-29 | Menu utama hanya memaparkan ciri yang berfungsi | Arahan pemilik: tiada butang tidak berfungsi |

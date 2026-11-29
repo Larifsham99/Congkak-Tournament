@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 — 2026-11-29
+- Gameplay MVP: menu, pilih lawan, dua pemain, papan & animasi agihan, modal pusingan/keputusan, menu jeda
+- Simpan automatik & sambung (Dexie), indikator luar talian, fon & ikon (Fontsource, Lucide)
+- Ujian pengawal & save; ujian E2E Playwright
+
 ## 0.3.0 — 2026-11-29
 - Mula serentak pusingan 1 (`src/engine/simultaneous.ts`), `advance()` untuk semua fasa
 - AI fasa serentak: simulasi gabungan pilihan sendiri × lawan (`chooseFor`)

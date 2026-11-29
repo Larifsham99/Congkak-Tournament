@@ -7,6 +7,11 @@
 
 Keputusan terkini (2026-11-29): 22/22 lulus. Statistik rawak: Mod Pantas ~60 langkah/permainan; rantaian terpanjang 309 agihan; 0 kitaran; ~4 µs/langkah.
 
+## Permainan & UI
+- `tests/game/controller.test.ts` — pengawal: 2P serentak hingga tamat, lawan AI hingga tamat, kunci semasa animasi, pengesahan save.
+- `npm run e2e` (`tests/e2e/smoke.cjs`) — telefon (Pixel 7): 2P mula serentak, keluar; lawan Mak Intan (Pantas) hingga tamat dengan muat semula + sambung di tengah; save dipadam selepas tamat; tiada ralat konsol.
+- Disemak secara visual (screenshot telefon & desktop): menu, pilih lawan, papan semasa animasi, modal pusingan tamat.
+
 ## AI
 - `tests/engine/simultaneous.test.ts` — fasa mula serentak (pilihan, giliran tambahan serentak, siapa mula, pemecah seri, susunan adil, JSON).
 - `tests/ai/ai.test.ts` — taktik (tembak besar, giliran tambahan), langkah sentiasa sah (property), silap ≤ `maxMistakeLoss`, boleh diulang dengan benih, had nod/masa, kadar silap > 0 untuk semua.
