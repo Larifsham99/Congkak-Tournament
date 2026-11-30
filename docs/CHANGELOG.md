@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 — 2026-11-30
+- Deploy GitHub Pages: workflow Actions (uji → bina → terbit), laluan asas `VITE_BASE`, manifest `start_url`/`scope` ikut laluan
+- README dengan pautan main & cara pasang di telefon
+
 ## 1.0.0 — 2026-11-29
 - Sistem undian: Undian Rawak, Roda Bertuah (adil, kesan Boss), Pilih Sendiri dengan kunci, Sejarah undian, kecualikan karakter, Mod bebas
 - Progression: XP/level, bintang, unlock karakter & tema, 16 lencana, misi harian, mata ganjaran, pop-up ganjaran

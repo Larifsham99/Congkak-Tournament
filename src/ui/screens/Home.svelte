@@ -62,7 +62,7 @@ const go = (to: HomeTarget) => {
   </header>
 
   <div class="logo">
-    <img src="/icon.svg" alt="" width="104" height="104" />
+    <img src="{import.meta.env.BASE_URL}icon.svg" alt="" width="104" height="104" />
     <h1>CONGKAK <span>LEGEND</span></h1>
   </div>
 

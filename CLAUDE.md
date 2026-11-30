@@ -7,7 +7,8 @@ Permainan congkak tradisional premium, offline-first PWA. Jenama: **MAWAR IKHLAS
 - `npm test` — semua ujian (Vitest + fast-check)
 - `npm run check` — semakan jenis (svelte-check + tsc)
 - `npm run lint` — Biome
-- `npm run build` / `npm run preview` — build PWA & pratonton
+- `npm run build` / `npm run preview` — build PWA & pratonton (`VITE_BASE=/Congkak-Tournament/` untuk laluan GitHub Pages)
+- Deploy: `.github/workflows/deploy.yml` → GitHub Pages pada push ke `main` / `claude/gifted-darwin-qdppzf`
 - `npm run e2e` — ujian E2E (Playwright; lancar pelayan dev sendiri)
 - `npm run stats` — statistik enjin (panjang permainan, rantaian, kitaran)
 - `npm run sim -- --rules quick --games 40 --pairs ladder --nodes 30000 --open 4` — simulasi AI lawan AI (lihat docs/TESTING.md)

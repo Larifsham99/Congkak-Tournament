@@ -4,7 +4,11 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import pkg from './package.json' with { type: 'json' };
 
+// Laluan asas: '/' untuk pembangunan; GitHub Pages menetapkan VITE_BASE=/Congkak-Tournament/
+const base = process.env.VITE_BASE ?? '/';
+
 export default defineConfig({
+  base,
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
   plugins: [
     svelte(),
@@ -16,7 +20,9 @@ export default defineConfig({
         short_name: 'Congkak Legend',
         description: 'Permainan congkak tradisional premium — oleh MAWAR IKHLAS DIGITAL',
         lang: 'ms',
-        start_url: '/',
+        start_url: base,
+        scope: base,
+        id: base,
         display: 'standalone',
         orientation: 'any',
         background_color: '#1E1530',

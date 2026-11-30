@@ -31,3 +31,4 @@
 | 2026-11-29 | XP: menang 40 + 15×bintang karakter + 10×bintang; kalah 10 + 2×; seri 20 + 5×; 2P 15. Misi +30 XP/+20 mata | Ganjaran munasabah, tidak terlalu rumit |
 | 2026-11-29 | Undian & roda guna `secureInt` (crypto + rejection sampling); keputusan sebelum animasi | Adil & tidak dipengaruhi animasi |
 | 2026-11-29 | Tema = pemboleh ubah CSS pada `:root` | Tukar tema tanpa muat semula; 0 aset imej |
+| 2026-11-30 | Hosting: GitHub Pages melalui Actions; `VITE_BASE=/<nama-repo>/` semasa build | Percuma, HTTPS (diperlukan PWA), terus dari repo |
